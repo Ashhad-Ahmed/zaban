@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141514" media="(prefers-color-scheme: dark)">
+<title>Zaban — Urdu &amp; Roman Urdu Translation</title>
+<style>
+:root {
+  /* sRGB fallbacks */
+  --gray-50: #fbfbf9;
+  --gray-100: #f6f6f3;
+  --gray-150: #efefeb;
+  --gray-200: #e5e5e0;
+  --gray-300: #d4d4ce;
+  --gray-400: #a1a19a;
+  --gray-500: #71716a;
+  --gray-600: #52524c;
+  --gray-700: #3a3a35;
+  --gray-800: #262623;
+  --gray-900: #181816;
+  --gray-950: #111110;
+
+  --accent-50: #eef6f2;
+  --accent-100: #d9ece2;
+  --accent-500: #2b6b50;
+  --accent-600: #235841;
+  --accent-700: #1b4633;
+
+  --danger-50: #fdf2f1;
+  --danger-600: #b43427;
+
+  @supports (color: oklch(0 0 0)) {
+    /* Perceptually uniform OKLCH ramps (oklch.fyi) */
+    --gray-50: oklch(0.988 0.003 106);
+    --gray-100: oklch(0.971 0.004 106);
+    --gray-150: oklch(0.949 0.005 106);
+    --gray-200: oklch(0.918 0.006 106);
+    --gray-300: oklch(0.865 0.007 106);
+    --gray-400: oklch(0.705 0.008 106);
+    --gray-500: oklch(0.552 0.008 106);
+    --gray-600: oklch(0.438 0.008 106);
+    --gray-700: oklch(0.345 0.007 106);
+    --gray-800: oklch(0.258 0.006 106);
+    --gray-900: oklch(0.195 0.005 106);
+    --gray-950: oklch(0.148 0.004 106);
+
+    --accent-50: oklch(0.966 0.018 160);
+    --accent-100: oklch(0.928 0.034 160);
+    --accent-500: oklch(0.478 0.088 160);
+    --accent-600: oklch(0.418 0.082 160);
+    --accent-700: oklch(0.358 0.072 160);
+
+    --danger-50: oklch(0.965 0.018 28);
+    --danger-600: oklch(0.515 0.165 28);
+  }
+
+  /* Semantic role tokens */
+  --bg-canvas: var(--gray-50);
+  --bg-well: var(--gray-100);
+  --bg-surface: #ffffff;
+  --bg-control: var(--gray-150);
+  --bg-control-hover: var(--gray-200);
+  --bg-accent-subtle: var(--accent-50);
+  --bg-danger-subtle: var(--danger-50);
+
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-accent: var(--accent-600);
+  --text-on-accent: #ffffff;
+  --text-danger: var(--danger-600);
+
+  --border-hairline: oklch(0 0 0 / 0.07);
+  --border-input: oklch(0 0 0 / 0.14);
+  --border-focus: var(--accent-500);
+
+  --accent-solid: var(--accent-600);
+  --accent-solid-hover: var(--accent-700);
+
+  /* Layered transparent shadows (interfaces.dev / better-ui) */
+  --shadow-border:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px oklch(0 0 0 / 0.08),
+    0px 1px 2px -1px oklch(0 0 0 / 0.08),
+    0px 2px 4px 0px oklch(0 0 0 / 0.06);
+  --shadow-pill:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px 0px oklch(0 0 0 / 0.05);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Libre Baskerville', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Berkeley Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Nirmala UI', 'Urdu Typesetting', serif;
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: var(--gray-950);
+  --bg-well: var(--gray-900);
+  --bg-surface: var(--gray-800);
+  --bg-control: oklch(1 0 0 / 0.06);
+  --bg-control-hover: oklch(1 0 0 / 0.1);
+  --bg-accent-subtle: oklch(0.478 0.088 160 / 0.16);
+  --bg-danger-subtle: oklch(0.515 0.165 28 / 0.16);
+
+  --text-primary: var(--gray-50);
+  --text-secondary: var(--gray-400);
+  --text-tertiary: var(--gray-500);
+  --text-accent: oklch(0.76 0.095 160);
+  --text-on-accent: var(--gray-950);
+  --text-danger: oklch(0.74 0.14 28);
+
+  --border-hairline: oklch(1 0 0 / 0.08);
+  --border-input: oklch(1 0 0 / 0.16);
+  --border-focus: oklch(0.76 0.095 160);
+
+  --accent-solid: oklch(0.74 0.095 160);
+  --accent-solid-hover: oklch(0.8 0.095 160);
+
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+  --shadow-pill: 0 0 0 1px oklch(1 0 0 / 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: light dark;
+}
+
+html.disable-transitions,
+html.disable-transitions *,
+html.disable-transitions *::before,
+html.disable-transitions *::after {
+  transition-duration: 0ms !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background-color: var(--accent-100);
+  color: var(--gray-950);
+}
+
+button, select, textarea, input {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.shell {
+  width: min(100% - 32px, 780px);
+  margin-inline: auto;
+}
+
+/* Header */
+header {
+  border-block-end: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+.header-inner {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  box-shadow: var(--shadow-border);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition-property: box-shadow, background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.theme-toggle:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-control);
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+/* Contextual icon cross-fade (better-ui/icon-transitions.md) */
+.icon-stack {
+  display: grid;
+  place-items: center;
+}
+
+.icon-layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: opacity, filter, scale;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icon-layer.is-shown {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0px);
+}
+
+.icon-layer.is-hidden-icon {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-layer {
+    scale: 1 !important;
+    filter: blur(0px) !important;
+  }
+}
+
+/* Main layout */
+main {
+  flex: 1;
+  padding-block-start: clamp(32px, 5vw, 56px);
+  padding-block-end: 72px;
+}
+
+h1 {
+  max-width: 640px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0 0 28px;
+}
+
+/* Staggered entrance (better-ui/enter-exit.md) */
+.stagger-item {
+  animation: fade-in 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-item {
+    animation-name: fade-in-up;
+  }
+}
+
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 100ms; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+}
+
+/* Concentric outer shell: outerRadius (16px) = innerRadius (10px) + padding (6px) */
+.workspace-shell {
+  background-color: var(--bg-well);
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+.workspace {
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  padding: clamp(18px, 3.2vw, 26px);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+label, .field-label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  letter-spacing: -0.005em;
+}
+
+/* Textarea field */
+.field-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 8px;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.textarea-wrap {
+  position: relative;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 156px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  resize: vertical;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+textarea:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--border-focus);
+}
+
+textarea[dir="rtl"], .urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+.source-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-block-start: 10px;
+}
+
+.source-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: var(--bg-accent-subtle);
+  color: var(--text-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition-property: background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.text-button:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .text-button:hover {
+    background-color: var(--accent-100);
+  }
+}
+
+.card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speak {
+  min-height: 32px;
+  padding-inline-start: 10px;
+  padding-inline-end: 12px;
+  padding-block: 5px;
+  background-color: var(--bg-canvas);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition-property: box-shadow, background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.speak:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .speak:hover:not(:disabled) {
+    color: var(--text-primary);
+    background-color: var(--bg-control);
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+.speak[data-state="playing"],
+.speak[data-state="loading"] {
+  color: var(--text-accent);
+  background-color: var(--bg-accent-subtle);
+}
+
+/* loading.dev Wave (5-bar audio wave) */
+.ld-wave {
+  --ld-size: 13px;
+  --ld-duration: 900ms;
+  width: var(--ld-size);
+  height: var(--ld-size);
+  display: inline-grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  gap: 1.5px;
+  flex: none;
+}
+
+.ld-wave-bar {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  border-radius: 9999px;
+  animation: ld-wave-bounce var(--ld-duration) ease-in-out infinite;
+  animation-delay: calc(var(--ld-step) * 110ms);
+}
+
+@keyframes ld-wave-bounce {
+  0%, 100% { scale: 1 0.32; opacity: 0.45; }
+  50% { scale: 1 1; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-wave-bar {
+    animation: none;
+    scale: 1 0.65;
+    opacity: 0.75;
+  }
+}
+
+.clear-button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition-property: color, background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.clear-button:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .clear-button:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-control);
+  }
+}
+
+.hint {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Options */
+.options {
+  border-block-start: 1px solid var(--border-hairline);
+  margin-block-start: 18px;
+  padding-block-start: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: var(--bg-canvas);
+  box-shadow: var(--shadow-border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition-property: box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .option:hover {
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--accent-solid);
+  flex: none;
+}
+
+.option small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-block-start: 2px;
+  text-wrap: pretty;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Actions footer */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-block-start: 20px;
+}
+
+.actions-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Optical alignment: trailing shortcut/icon side gets slightly tighter padding */
+.primary {
+  position: relative;
+  min-height: 44px;
+  padding-inline-start: 20px;
+  padding-inline-end: 18px;
+  padding-block: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--accent-solid);
+  color: var(--text-on-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition-property: background-color, scale, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.primary:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background-color: var(--accent-solid-hover);
+  }
+}
+
+.primary:disabled {
+  cursor: wait;
+  opacity: 0.92;
+}
+
+.action-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background-color: var(--bg-canvas);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   loading.dev Indicators (Classic 12-bar radial & Blocks 3x3 sweep)
+   ========================================================================== */
+.ld-classic {
+  --ld-size: 16px;
+  --ld-duration: 1200ms;
+  width: var(--ld-size);
+  height: var(--ld-size);
+  display: inline-block;
+  position: relative;
+  flex: none;
+}
+
+.ld-classic-inner {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  width: var(--ld-size);
+  height: var(--ld-size);
+}
+
+.ld-classic-bar {
+  position: absolute;
+  top: -3.9%;
+  left: -10%;
+  width: 24%;
+  height: 8%;
+  background: currentColor;
+  border-radius: 6px;
+  transform: rotate(calc(var(--ld-step) * 30deg)) translate(146%);
+  animation: ld-classic-fade var(--ld-duration) linear infinite;
+  animation-delay: calc(var(--ld-duration) * (var(--ld-step) - 12) / 12);
+}
+
+@keyframes ld-classic-fade {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+
+.ld-blocks {
+  --ld-size: 18px;
+  --ld-duration: 1300ms;
+  width: var(--ld-size);
+  height: var(--ld-size);
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: calc(var(--ld-size) * 0.12);
+  flex: none;
+}
+
+.ld-blocks-cell {
+  background: currentColor;
+  border-radius: 1.5px;
+  animation: ld-blocks-sweep var(--ld-duration) ease-in-out infinite;
+  animation-delay: calc(var(--ld-step) * 90ms);
+}
+
+@keyframes ld-blocks-sweep {
+  0%, 100% { opacity: 0.22; scale: 0.72; }
+  45% { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-classic-bar {
+    animation: none;
+    opacity: 0.5;
+  }
+  .ld-blocks-cell {
+    animation: none;
+    opacity: 0.5;
+    scale: 1;
+  }
+}
+
+.live-timer {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Loading skeleton stage (shown while translating) */
+.loading-stage {
+  margin-block-start: 28px;
+  background-color: var(--bg-well);
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+.loading-stage[hidden] {
+  display: none;
+}
+
+.loading-stage-inner {
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  padding: 20px 22px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.loading-stage-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-accent);
+}
+
+.loading-stage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loading-stage-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.loading-stage-sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Results section */
+.results {
+  margin-block-start: 36px;
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-block-end: 14px;
+  padding-inline: 4px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.cards-shell {
+  background-color: var(--bg-well);
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  display: grid;
+  gap: 6px;
+}
+
+.result-block {
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  padding: 20px 22px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  transition-property: box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .result-block:hover {
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+.result-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.result-title h3 {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Copy button with optical alignment & contextual icon swap */
+.copy {
+  min-height: 32px;
+  padding-inline-start: 10px;
+  padding-inline-end: 12px;
+  padding-block: 5px;
+  background-color: var(--bg-canvas);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition-property: box-shadow, background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.copy:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-control);
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+.copy[data-copied="true"] {
+  color: var(--text-accent);
+  background-color: var(--bg-accent-subtle);
+}
+
+.result-text {
+  font-size: clamp(1.1875rem, 2.4vw, 1.4375rem);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  margin: 14px 0 0;
+}
+
+.result-text.urdu {
+  font-size: clamp(1.3125rem, 2.8vw, 1.625rem);
+  line-height: 2.15;
+  text-align: right;
+}
+
+/* Sentence breakdown */
+.sentences {
+  margin-block-start: 32px;
+}
+
+.sentences h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 0 0 12px;
+  padding-inline: 4px;
+}
+
+.pairs-shell {
+  background-color: var(--bg-well);
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  display: grid;
+  gap: 6px;
+}
+
+.sentence {
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+.sentence-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.sentence p {
+  margin: 0 0 14px;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.sentence p:last-child {
+  margin-block-end: 0;
+}
+
+.sentence .urdu {
+  font-size: 1.1875rem;
+  text-align: right;
+  direction: rtl;
+}
+
+.badge-rerank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--bg-accent-subtle);
+  color: var(--text-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.review {
+  margin-block-start: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-inline-start: 3px solid var(--accent-solid);
+  background-color: var(--bg-canvas);
+  font-size: 0.875rem;
+}
+
+.review strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-block-end: 4px;
+}
+
+.alternatives {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+}
+
+.alternatives li {
+  padding-block: 6px;
+}
+
+.alternative-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.alternative-row span {
+  overflow-wrap: break-word;
+}
+
+.alternative-row.urdu {
+  font-size: 1.0625rem;
+}
+
+.alternative-row button {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 24px, 780px);
+  }
+  .action-note {
+    display: none;
+  }
+  .actions-start, .primary {
+    width: 100%;
+  }
+  .alternative-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell header-inner">
+    <div class="brand">Zaban</div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+      <span class="icon-stack" aria-hidden="true">
+        <span class="icon-layer is-shown" id="icon-sun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+        <span class="icon-layer is-hidden-icon" id="icon-moon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+</header>
+
+<main class="shell">
+  <h1 class="stagger-item stagger-1">Find the right words in every script.</h1>
+
+  <div class="workspace-shell stagger-item stagger-2">
+    <form class="workspace" id="form" novalidate>
+      <div class="field-heading">
+        <label for="input">English text to translate</label>
+        <span class="count" id="count">0 / 6,000</span>
+      </div>
+
+      <div class="textarea-wrap">
+        <textarea id="input" name="text" maxlength="6000" required placeholder="Enter English text to translate…"></textarea>
+      </div>
+
+      <div class="source-tools">
+        <div class="source-actions">
+          <button type="button" class="text-button" id="sample">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            <span>Try a sample</span>
+          </button>
+          <button type="button" class="clear-button is-hidden" id="clear">Clear</button>
+        </div>
+        <span class="hint">Up to 60 sentences</span>
+      </div>
+
+      <div class="options" id="options-row">
+        <label class="option" id="alternative-option">
+          <input type="checkbox" id="alternatives">
+          <span>Alternative wording<small>Include up to two additional beam candidates per sentence.</small></span>
+        </label>
+        <label class="option" id="review-option">
+          <input type="checkbox" id="review">
+          <span>Meaning check<small>Translate the output back into English for comparison.</small></span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <div class="actions-start">
+          <button class="primary" id="submit" type="submit">
+            <span class="icon-stack" aria-hidden="true">
+              <span class="icon-layer is-shown" id="submit-icon-idle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              </span>
+              <span class="icon-layer is-hidden-icon" id="submit-icon-loading">
+                <span class="ld-classic" style="--ld-size:16px">
+                  <span class="ld-classic-inner">
+                    <span class="ld-classic-bar" style="--ld-step:0"></span>
+                    <span class="ld-classic-bar" style="--ld-step:1"></span>
+                    <span class="ld-classic-bar" style="--ld-step:2"></span>
+                    <span class="ld-classic-bar" style="--ld-step:3"></span>
+                    <span class="ld-classic-bar" style="--ld-step:4"></span>
+                    <span class="ld-classic-bar" style="--ld-step:5"></span>
+                    <span class="ld-classic-bar" style="--ld-step:6"></span>
+                    <span class="ld-classic-bar" style="--ld-step:7"></span>
+                    <span class="ld-classic-bar" style="--ld-step:8"></span>
+                    <span class="ld-classic-bar" style="--ld-step:9"></span>
+                    <span class="ld-classic-bar" style="--ld-step:10"></span>
+                    <span class="ld-classic-bar" style="--ld-step:11"></span>
+                  </span>
+                </span>
+              </span>
+            </span>
+            <span id="submit-label">Translate</span>
+          </button>
+          <span class="action-note" aria-hidden="true"><kbd>Ctrl</kbd><span>+</span><kbd>↵</kbd></span>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- loading.dev live inference stage -->
+  <section class="loading-stage" id="loading-stage" hidden aria-hidden="true">
+    <div class="loading-stage-inner">
+      <div class="loading-stage-left">
+        <span class="ld-blocks" style="--ld-size:20px">
+          <span class="ld-blocks-cell" style="--ld-step:0"></span>
+          <span class="ld-blocks-cell" style="--ld-step:1"></span>
+          <span class="ld-blocks-cell" style="--ld-step:2"></span>
+          <span class="ld-blocks-cell" style="--ld-step:1"></span>
+          <span class="ld-blocks-cell" style="--ld-step:2"></span>
+          <span class="ld-blocks-cell" style="--ld-step:3"></span>
+          <span class="ld-blocks-cell" style="--ld-step:2"></span>
+          <span class="ld-blocks-cell" style="--ld-step:3"></span>
+          <span class="ld-blocks-cell" style="--ld-step:4"></span>
+        </span>
+        <div class="loading-stage-copy">
+          <span class="loading-stage-title" id="loading-stage-title">Running neural inference…</span>
+          <span class="loading-stage-sub" id="loading-stage-sub">CTranslate2 int8 beam search &amp; cross-script verification</span>
+        </div>
+      </div>
+      <span class="live-timer" id="stage-timer">0 ms</span>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden aria-label="Translation results">
+    <div class="results-head">
+      <h2>Translation</h2>
+    </div>
+    <div class="cards-shell" id="cards"></div>
+    <div class="sentences" id="sentences" hidden>
+      <h3>Sentence breakdown</h3>
+      <div class="pairs-shell" id="pairs"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = selector => document.querySelector(selector);
+const input = $('#input');
+const SAMPLE_TEXT = '';
+const STAGE_DESC = 'OPUS-MT int8 beam search + Roman Urdu cross-script alignment';
+
+const COPY_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+const CHECK_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+const SPEAKER_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const CLASSIC_MINI_HTML = `<span class="ld-classic" style="--ld-size:13px"><span class="ld-classic-inner">${Array.from({length:12},(_,i)=>`<span class="ld-classic-bar" style="--ld-step:${i}"></span>`).join('')}</span></span>`;
+const WAVE_MINI_HTML = `<span class="ld-wave" style="--ld-size:13px">${Array.from({length:5},(_,i)=>`<span class="ld-wave-bar" style="--ld-step:${i}"></span>`).join('')}</span>`;
+
+function copyButtonHtml(attrs, label) {
+  return `<button type="button" class="copy" ${attrs} aria-label="${label}">
+    <span class="icon-stack" aria-hidden="true">
+      <span class="icon-layer is-shown copy-icon-default">${COPY_ICON}</span>
+      <span class="icon-layer is-hidden-icon copy-icon-done">${CHECK_ICON}</span>
+    </span>
+    <span class="copy-label">Copy</span>
+  </button>`;
+}
+
+function speakButtonHtml(attrs, label) {
+  return `<button type="button" class="speak" ${attrs} aria-label="${label}">
+    <span class="icon-stack" aria-hidden="true">
+      <span class="icon-layer is-shown speak-icon-idle">${SPEAKER_ICON}</span>
+      <span class="icon-layer is-hidden-icon speak-icon-spin">${CLASSIC_MINI_HTML}</span>
+      <span class="icon-layer is-hidden-icon speak-icon-wave">${WAVE_MINI_HTML}</span>
+    </span>
+    <span class="speak-label">Listen</span>
+  </button>`;
+}
+
+function cardLang(title) {
+  if (title === 'Urdu') return 'ur';
+  if (title === 'Roman Urdu') return 'roman';
+  return 'en';
+}
+
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const numberFormat = new Intl.NumberFormat('en-US');
+
+let current = null;
+let timerInterval = null;
+
+/* Theme management with transition suppression (better-ui) */
+function applyTheme(theme) {
+  const root = document.documentElement;
+  root.classList.add('disable-transitions');
+  if (theme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    root.removeAttribute('data-theme');
+  }
+  $('#icon-sun').className = `icon-layer ${theme === 'dark' ? 'is-hidden-icon' : 'is-shown'}`;
+  $('#icon-moon').className = `icon-layer ${theme === 'dark' ? 'is-shown' : 'is-hidden-icon'}`;
+  void root.offsetHeight;
+  requestAnimationFrame(() => {
+    root.classList.remove('disable-transitions');
+  });
+}
+
+const savedTheme = localStorage.getItem('zaban-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(savedTheme);
+
+$('#theme-toggle').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('zaban-theme', next);
+  applyTheme(next);
+});
+
+function updateCount() {
+  const len = input.value.length;
+  $('#count').textContent = `${numberFormat.format(len)} / 6,000`;
+  $('#clear').classList.toggle('is-hidden', len === 0);
+}
+
+function setLoadingState(isLoading) {
+  const submit = $('#submit');
+  submit.disabled = isLoading;
+  $('#submit-label').textContent = isLoading ? 'Translating…' : 'Translate';
+  $('#submit-icon-idle').className = `icon-layer ${isLoading ? 'is-hidden-icon' : 'is-shown'}`;
+  $('#submit-icon-loading').className = `icon-layer ${isLoading ? 'is-shown' : 'is-hidden-icon'}`;
+
+  const stage = $('#loading-stage');
+  const stageTimer = $('#stage-timer');
+
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  if (isLoading) {
+    const t0 = performance.now();
+    $('#loading-stage-sub').textContent = STAGE_DESC;
+    stage.hidden = false;
+    stageTimer.textContent = '0 ms';
+    timerInterval = setInterval(() => {
+      const elapsed = `${numberFormat.format(Math.round(performance.now() - t0))} ms`;
+      stageTimer.textContent = elapsed;
+    }, 45);
+  } else {
+    stage.hidden = true;
+  }
+}
+
+function render(data) {
+  current = data;
+
+  $('#cards').innerHTML = data.cards.map((card, index) => `
+    <section class="result-block">
+      <div class="result-title">
+        <h3>${escapeHtml(card.title)}</h3>
+        <div class="card-actions">
+          ${speakButtonHtml(`data-card="${index}" data-lang="${cardLang(card.title)}"`, `Listen to ${escapeHtml(card.title)} pronunciation`)}
+          ${copyButtonHtml(`data-card="${index}"`, `Copy ${escapeHtml(card.title)} translation`)}
+        </div>
+      </div>
+      <p class="result-text ${card.rtl ? 'urdu' : ''}" ${card.rtl ? 'dir="rtl" lang="ur"' : ''}>${escapeHtml(card.text)}</p>
+    </section>`).join('');
+
+  const showPairs = data.pairs.length > 1 || data.alternatives || data.review || data.pairs.some(pair => pair.cross_script_selection);
+  $('#sentences').hidden = !showPairs;
+
+  $('#pairs').innerHTML = showPairs ? data.pairs.map((pair, index) => {
+    const alternatives = pair.alternatives?.length
+      ? `<div class="sentence-label">Alternative wording</div><ol class="alternatives">${pair.alternatives.map((value, altIndex) => `
+          <li>
+            <div class="alternative-row urdu" dir="rtl" lang="ur">
+              <span>${escapeHtml(value)}</span>
+              <div class="card-actions">
+                ${speakButtonHtml(`data-pair="${index}" data-alt="${altIndex}" data-lang="ur"`, `Listen to alternative ${altIndex + 1}`)}
+                ${copyButtonHtml(`data-pair="${index}" data-alt="${altIndex}"`, `Copy alternative ${altIndex + 1}`)}
+              </div>
+            </div>
+          </li>`).join('')}</ol>`
+      : '';
+    return `<article class="sentence">
+      <div class="sentence-label">Source ${index + 1}</div>
+      <p>${escapeHtml(pair.en)}</p>
+      <div class="sentence-label">Urdu</div>
+      <p class="urdu" dir="rtl" lang="ur">${escapeHtml(pair.ur)}</p>
+      ${pair.cross_script_selection ? '<div class="badge-rerank">Cross-script beam selected for closer Roman Urdu agreement</div>' : ''}
+      <div class="sentence-label">Roman Urdu</div>
+      <p>${escapeHtml(pair.roman)}</p>
+      ${pair.back_translation ? `<div class="review"><strong>Meaning check (back to English)</strong>${escapeHtml(pair.back_translation)}</div>` : ''}
+      ${alternatives}
+    </article>`;
+  }).join('') : '';
+
+  $('#results').hidden = false;
+}
+
+async function run() {
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    return;
+  }
+  setLoadingState(true);
+  $('#results').hidden = true;
+  try {
+    const response = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text,
+        mode: 'en2ur',
+        alternatives: $('#alternatives').checked,
+        review: $('#review').checked
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || `Translation failed (${response.status}).`);
+    render(data);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    setLoadingState(false);
+  }
+}
+
+$('#form').addEventListener('submit', event => {
+  event.preventDefault();
+  run();
+});
+
+$('#sample').addEventListener('click', () => {
+  input.value = SAMPLE_TEXT;
+  updateCount();
+  run();
+});
+
+$('#clear').addEventListener('click', () => {
+  input.value = '';
+  updateCount();
+  $('#results').hidden = true;
+  input.focus();
+});
+
+input.addEventListener('input', updateCount);
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    run();
+  }
+});
+
+$('#results').addEventListener('click', async event => {
+  const speakBtn = event.target.closest('button.speak');
+  if (speakBtn && current) {
+    await handleSpeak(speakBtn);
+    return;
+  }
+  const button = event.target.closest('button.copy');
+  if (!button || !current) return;
+  const text = button.hasAttribute('data-card')
+    ? current.cards[Number(button.dataset.card)].text
+    : current.pairs[Number(button.dataset.pair)].alternatives[Number(button.dataset.alt)];
+  try {
+    await navigator.clipboard.writeText(text);
+    button.dataset.copied = 'true';
+    const defIcon = button.querySelector('.copy-icon-default');
+    const doneIcon = button.querySelector('.copy-icon-done');
+    const label = button.querySelector('.copy-label');
+    if (defIcon && doneIcon && label) {
+      defIcon.className = 'icon-layer is-hidden-icon copy-icon-default';
+      doneIcon.className = 'icon-layer is-shown copy-icon-done';
+      label.textContent = 'Copied';
+      setTimeout(() => {
+        button.dataset.copied = 'false';
+        defIcon.className = 'icon-layer is-shown copy-icon-default';
+        doneIcon.className = 'icon-layer is-hidden-icon copy-icon-done';
+        label.textContent = 'Copy';
+      }, 1600);
+    }
+  } catch {}
+});
+
+/* Neural TTS Pronunciation Player */
+let activeAudio = null;
+let activeSpeakButton = null;
+const audioBlobCache = new Map();
+
+function setSpeakButtonState(btn, state) {
+  if (!btn) return;
+  btn.dataset.state = state;
+  const idle = btn.querySelector('.speak-icon-idle');
+  const spin = btn.querySelector('.speak-icon-spin');
+  const wave = btn.querySelector('.speak-icon-wave');
+  const label = btn.querySelector('.speak-label');
+  if (!idle || !spin || !wave || !label) return;
+  idle.className = `icon-layer ${state === 'idle' ? 'is-shown' : 'is-hidden-icon'} speak-icon-idle`;
+  spin.className = `icon-layer ${state === 'loading' ? 'is-shown' : 'is-hidden-icon'} speak-icon-spin`;
+  wave.className = `icon-layer ${state === 'playing' ? 'is-shown' : 'is-hidden-icon'} speak-icon-wave`;
+  label.textContent = state === 'loading' ? 'Synthesizing…' : state === 'playing' ? 'Stop' : 'Listen';
+}
+
+function stopActiveAudio() {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+  if (activeSpeakButton) {
+    setSpeakButtonState(activeSpeakButton, 'idle');
+    activeSpeakButton = null;
+  }
+}
+
+async function handleSpeak(button) {
+  if (activeSpeakButton === button && (button.dataset.state === 'playing' || button.dataset.state === 'loading')) {
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+  const text = button.hasAttribute('data-card')
+    ? current.cards[Number(button.dataset.card)].text
+    : current.pairs[Number(button.dataset.pair)].alternatives[Number(button.dataset.alt)];
+  const lang = button.dataset.lang || 'ur';
+  const cacheKey = `${lang}:${text}`;
+
+  activeSpeakButton = button;
+  setSpeakButtonState(button, 'loading');
+
+  try {
+    let audioUrl = audioBlobCache.get(cacheKey);
+    if (!audioUrl) {
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, lang })
+      });
+      if (!res.ok) throw new Error('TTS failed');
+      const blob = await res.blob();
+      audioUrl = URL.createObjectURL(blob);
+      audioBlobCache.set(cacheKey, audioUrl);
+    }
+    if (activeSpeakButton !== button) return;
+    const audio = new Audio(audioUrl);
+    activeAudio = audio;
+    setSpeakButtonState(button, 'playing');
+    audio.addEventListener('ended', () => {
+      if (activeSpeakButton === button) stopActiveAudio();
+    });
+    audio.addEventListener('error', () => {
+      if (activeSpeakButton === button) stopActiveAudio();
+    });
+    await audio.play();
+  } catch (err) {
+    console.error(err);
+    if (activeSpeakButton === button) stopActiveAudio();
+  }
+}
+
+updateCount();
+</script>
+</body>
+</html>
