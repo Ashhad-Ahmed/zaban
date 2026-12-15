@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv*/
+venv/
+rup_local/
+rup_ct2_*/
+ct2_*/
+vendor/
+.DS_Store
+.pytest_cache/
