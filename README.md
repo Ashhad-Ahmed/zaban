@@ -46,7 +46,7 @@ zaban/
 ├── static/index.html    # Browser interface
 ├── tests/               # Unit tests for the pipeline
 ├── examples/            # Sample input text
-└── docs/                # Project report, design notes, demo video, screenshot
+└── docs/                # Design notes, demo video, screenshot
 ```
 
 ## Getting started
@@ -129,10 +129,6 @@ python -m pytest tests
 - Names, numbers, idioms and long sentences still need human review.
 - Unseen words in Urdu → Roman Urdu fall back to character mapping, which can give rough spellings.
 - Check the licences of the downloaded models before redistributing them.
-
-## Documentation
-
-The full project report is in [docs/Zaban_Project_Documentation.pdf](docs/Zaban_Project_Documentation.pdf).
 
 ## Author
 
